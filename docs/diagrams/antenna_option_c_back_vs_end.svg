@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#fff"/>
+<text x="10" y="14" font-size="9" font-weight="bold" font-family="DejaVu Sans, sans-serif">Option C: base BACK wall (between the hinges) vs base END wall</text>
+<polygon points="161.0,397.2 159.3,392.5 143.3,398.3 130.1,391.4 64.5,211.0 70.1,197.2 86.1,191.4 84.4,186.7 54.3,197.6 130.9,408.1" fill="none" stroke="#999" stroke-width="0.7" stroke-dasharray="3,2"/>
+<polygon points="161.7,397.0 161.3,392.0 144.4,393.5 133.4,383.4 116.7,192.2 125.7,180.3 142.7,178.8 142.2,173.9 110.3,176.7 129.9,399.8" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="165.0,455.0 389.0,455.0 389.0,400.0 384.0,400.0 384.0,440.0 373.0,450.0 181.0,450.0 170.0,440.0 170.0,400.0 165.0,400.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="183.0,450.0 371.0,450.0 371.0,445.0 183.0,445.0" fill="#e8d9a8" stroke="#887" stroke-width="0.5"/>
+<polygon points="285.0,445.0 355.0,445.0 355.0,417.0 285.0,417.0" fill="#fff" stroke="#333" stroke-width="0.8"/>
+<text x="320.0" y="434.0" font-size="5.5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">radio / SDR</text>
+<circle cx="162.0" cy="400.0" r="2.5" fill="#888" stroke="#333" stroke-width="0.6"/>
+<polygon points="170.0,428.0 173.0,428.0 173.0,414.0 170.0,414.0" fill="#f5b041" stroke="#7e5109" stroke-width="0.5"/>
+<polygon points="173.2,425.5 170.8,425.5 170.8,416.5 173.2,416.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polygon points="164.2,425.5 161.8,425.5 161.8,416.5 164.2,416.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polyline points="159.0,421.0 145.0,421.0 145.0,311.0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="145.0" cy="399.0" r="7" fill="none" stroke="#c0392b" stroke-width="1.4"/>
+<polyline points="145.0,421.0 68.0,421.0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9,5" />
+<text x="230.0" y="120.0" font-size="7" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">BACK WALL, lid open</text>
+<text x="230.0" y="128.0" font-size="5" fill="#555" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">(side section, hinge on the left)</text>
+<text x="20.0" y="375.0" font-size="5.5" fill="#c0392b" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">lid hits the folded-up</text>
+<text x="20.0" y="382.0" font-size="5.5" fill="#c0392b" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">antenna here</text>
+<polyline points="75.0,384.0 139.0,396.0" fill="none" stroke="#c0392b" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="149.0" y="315.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">folded up</text>
+<text x="10.0" y="432.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">folded flat: passes under</text>
+<text x="10.0" y="439.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">the lid (up to ~120°)</text>
+<text x="190.0" y="250.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">lid at 95°</text>
+<text x="20.0" y="220.0" font-size="5" fill="#777" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">lid at 110°</text>
+<text x="20.0" y="227.0" font-size="5" fill="#777" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">(dashed)</text>
+<text x="175.0" y="464.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">back</text>
+<text x="384.0" y="464.0" font-size="5" fill="#555" text-anchor="end" font-weight="normal" font-family="DejaVu Sans, sans-serif">front</text>
+<polygon points="450.0,450.0 606.2,450.0 606.2,415.9 450.0,415.9" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="450.0,415.9 606.2,415.9 606.2,277.0 450.0,277.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="462.4,400.4 593.8,400.4 593.8,295.0 462.4,295.0" fill="#2c3e50" stroke="#111" stroke-width="0.6"/>
+<text x="528.1" y="347.7" font-size="6" fill="#fff" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">display</text>
+<polygon points="606.2,431.9 610.2,431.9 610.2,425.9 606.2,425.9" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polyline points="610.2,428.9 622.6,428.9 622.6,319.8" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="528.1" y="267.1" font-size="7" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">END WALL, lid open</text>
+<text x="528.1" y="275.1" font-size="5" fill="#555" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">(seen from the front)</text>
+<text x="628.6" y="300.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">folded up beside</text>
+<text x="628.6" y="307.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">the lid: clear at</text>
+<text x="628.6" y="314.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">any lid angle</text>
+<text x="528.1" y="438.0" font-size="6" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">base</text>
+<text x="450.0" y="464.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">The lid swings in the plane of the end wall,</text>
+<text x="450.0" y="471.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">so it never crosses in front of the jacks.</text>
+<text x="450.0" y="478.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">3 jacks run front-to-back along the end wall.</text>
+<text x="10.0" y="490.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Lid and base to scale (hinge pin assumed 3 mm outside the back wall at the seam). Antenna hinge 20 mm out from the wall, typical for folding SMA antennas.</text>
+</svg>

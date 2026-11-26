@@ -11,6 +11,7 @@ include <bugout.scad>
 IN_W   = 152;   // inner length along X  (MEASURE YOUR PACK)
 IN_D   = 72;    // inner width along Y
 WALL_H = 18;    // wall height, about 2/3 of the pack's thickness
+PACK_T = 27;    // pack thickness, for the lid clearance check (MEASURE YOUR PACK)
 STRAP_W = 26;   // strap slot width
 BASE_T = 6;
 OPEN_END = true;  // leave the +X end open for the USB ports
@@ -41,3 +42,5 @@ difference() {
         translate([X0 + x, Y0 + OD / 2, BASE_T - 1.2])
             strap_slot(STRAP_W, 3.2, OD + 2);
 }
+
+base_height_check("Battery pack in cradle", BASE_T + max(WALL_H, PACK_T));

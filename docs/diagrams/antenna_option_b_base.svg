@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="940" viewBox="0 0 780 470">
+<rect width="780" height="470" fill="#fff"/>
+<text x="10" y="14" font-size="9" font-weight="bold" font-family="DejaVu Sans, sans-serif">Option B: antenna jacks in the BASE wall, opposite the hinge</text>
+<polygon points="65.0,445.0 289.0,445.0 289.0,390.0 284.0,390.0 284.0,430.0 273.0,440.0 81.0,440.0 70.0,430.0 70.0,390.0 65.0,390.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="83.0,440.0 271.0,440.0 271.0,435.0 83.0,435.0" fill="#e8d9a8" stroke="#887" stroke-width="0.5"/>
+<polygon points="185.0,435.0 255.0,435.0 255.0,407.0 185.0,407.0" fill="#fff" stroke="#333" stroke-width="0.8"/>
+<text x="220.0" y="424.0" font-size="5.5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">radio / SDR</text>
+<polygon points="61.7,387.0 61.3,382.0 44.4,383.5 33.4,373.4 16.7,182.2 25.7,170.3 42.7,168.8 42.2,163.9 10.3,166.7 29.9,389.8" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<circle cx="62.0" cy="390.0" r="2.5" fill="#888" stroke="#333" stroke-width="0.6"/>
+<polygon points="281.0,418.0 284.0,418.0 284.0,404.0 281.0,404.0" fill="#f5b041" stroke="#7e5109" stroke-width="0.5"/>
+<polygon points="280.8,406.5 283.2,406.5 283.2,415.5 280.8,415.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polygon points="289.8,406.5 292.2,406.5 292.2,415.5 289.8,415.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polyline points="292.5,411.0 353.0,411.0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="292.5,411.0 304.5,411.0 304.5,301.0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9,5" />
+<polyline points="255.0,418.0 278.0,411.0" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="60.0" font-size="7" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">LID OPEN (in use)</text>
+<text x="310.0" y="315.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">articulated antenna</text>
+<text x="310.0" y="322.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">folded up (dashed)</text>
+<text x="310.0" y="428.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">straight antenna</text>
+<text x="310.0" y="435.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">points forward</text>
+<text x="220.0" y="395.0" font-size="5.5" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">short pigtail,</text>
+<text x="220.0" y="402.0" font-size="5.5" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">nothing crosses the hinge</text>
+<text x="100.0" y="454.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">hinge side (back)</text>
+<text x="284.0" y="454.0" font-size="5" fill="#555" text-anchor="end" font-weight="normal" font-family="DejaVu Sans, sans-serif">front</text>
+<polygon points="365.0,305.0 589.0,305.0 589.0,250.0 584.0,250.0 584.0,290.0 573.0,300.0 381.0,300.0 370.0,290.0 370.0,250.0 365.0,250.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="383.0,300.0 571.0,300.0 571.0,295.0 383.0,295.0" fill="#e8d9a8" stroke="#887" stroke-width="0.5"/>
+<polygon points="485.0,295.0 555.0,295.0 555.0,267.0 485.0,267.0" fill="#fff" stroke="#333" stroke-width="0.8"/>
+<text x="520.0" y="284.0" font-size="5.5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">radio / SDR</text>
+<polygon points="365.0,250.0 370.0,250.0 370.0,233.0 381.0,223.0 573.0,223.0 584.0,233.0 584.0,250.0 589.0,250.0 589.0,218.0 365.0,218.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<circle cx="362.0" cy="250.0" r="2.5" fill="#888" stroke="#333" stroke-width="0.6"/>
+<polygon points="581.0,278.0 584.0,278.0 584.0,264.0 581.0,264.0" fill="#f5b041" stroke="#7e5109" stroke-width="0.5"/>
+<polygon points="580.8,266.5 583.2,266.5 583.2,275.5 580.8,275.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polygon points="589.8,266.5 592.2,266.5 592.2,275.5 589.8,275.5" fill="#1f5fa8" stroke="#222" stroke-width="0.4"/>
+<polyline points="592.5,271.0 653.0,271.0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="592.5,271.0 604.5,271.0 604.5,161.0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9,5" />
+<polyline points="555.0,278.0 578.0,271.0" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="360.0" y="140.0" font-size="7" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">LID SHUT</text>
+<text x="610.0" y="175.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">still connected,</text>
+<text x="610.0" y="182.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">radio sealed inside</text>
+<text x="370.0" y="314.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">jacks 29 mm above the base floor, in a 38 mm flat band</text>
+<polygon points="370.0,340.0 376.0,340.0 376.0,335.0 370.0,335.0" fill="#cfd4da" stroke="#555" stroke-width="0.4"/>
+<text x="379.0" y="340.0" font-size="5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">case shell (5 mm wall)</text>
+<polygon points="370.0,349.0 376.0,349.0 376.0,344.0 370.0,344.0" fill="#f5b041" stroke="#555" stroke-width="0.4"/>
+<text x="379.0" y="349.0" font-size="5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">printed backer (3 mm)</text>
+<polygon points="370.0,358.0 376.0,358.0 376.0,353.0 370.0,353.0" fill="#e8d9a8" stroke="#555" stroke-width="0.4"/>
+<text x="379.0" y="358.0" font-size="5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">base plate</text>
+<text x="370.0" y="375.0" font-size="5" fill="#c0392b" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">red = RG316 coax pigtail</text>
+<text x="370.0" y="384.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Section front-to-back, hinge on the left.</text>
+<text x="370.0" y="392.0" font-size="5" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Shell to scale; radio and antennas schematic.</text>
+</svg>

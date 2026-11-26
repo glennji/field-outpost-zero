@@ -1,5 +1,9 @@
 // base_tile.scad - floor tile with a 20 mm grid of captive M3 nuts.
 //
+// For THIS case, use base_plate.scad instead (it follows the measured floor
+// outline and corners). Keep this file for a test print of nut and screw fit,
+// or for a different case.
+//
 // Print several and dovetail them together to cover the case floor, then
 // stick the assembled floor down with VHB tape (no holes in the case, so
 // it stays waterproof). The tape also keeps the nuts from dropping out.

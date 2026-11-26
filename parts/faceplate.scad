@@ -1,7 +1,7 @@
 // faceplate.scad - swappable connector faceplates and the uprights that
 // hold them.
 //
-// A faceplate is N grid cells wide and H tall (40 or 60 mm), with M3 holes
+// A faceplate is N grid cells wide and H tall (40 mm; 60 is too tall for the base), with M3 holes
 // on the 20 mm grid along its top and bottom edges. It bolts to a pair of
 // faceplate_post uprights, or to the front of any bracket with grid holes.
 // Print blanks, then design or drill cutouts as parts arrive.
@@ -13,7 +13,7 @@ include <bugout.scad>
 
 PART  = "plate";
 CELLS = 4;          // width in grid cells (4 = 80 mm)
-H     = 40;         // height: 40 or 60
+H     = 40;         // height: 40. 60 is too tall for the 48 mm base (see echo)
 T     = 3;          // plate thickness
 EDGE  = 6;          // mounting holes sit this far from top and bottom edges
 
@@ -81,6 +81,9 @@ module faceplate_post(h = H) {
         }
     }
 }
+
+// post top is H + 2 above the base plate
+base_height_check(str("Faceplate post (H = ", H, ")"), H + 2);
 
 if (PART == "plate") faceplate();
 if (PART == "post") rotate([0, -90, 0]) faceplate_post();

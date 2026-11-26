@@ -9,7 +9,8 @@
 //              bezel front sandwich the panel on a foam pad. Its slotted ears bolt to the lid_plate grid, so
 //              the screen lifts out as one module with four screws.
 // The HDMI driver board goes BESIDE the panel on its own board_tray (see
-// README), not behind it: the lid is only ~22 mm deep inside.
+// README), not behind it: the lid is only 27 mm deep inside, and the stack
+// with the driver behind the panel would be about 30 mm.
 //
 // Defaults are a typical 7" 1024x600 panel. MEASURE YOUR PANEL.
 // Print both parts flat, as rendered. The bezel needs no supports.
@@ -35,7 +36,7 @@ CLAMP_T = 4.5;     // deep enough for M3 heat-set inserts
 
 EAR_SPAN = ceil((PANEL_W + 2 * FRAME + 8) / PITCH) * PITCH;  // ear hole spacing, a grid multiple
 LABEL   = "FO:Z";  // debossed on the bezel front, "" for none
-LID_DEPTH_IN = 22; // usable depth inside the lid (25 mm outside minus floor)
+// LID_DEPTH_IN (inside depth, floor to rim, 27 mm measured) lives in bugout.scad.
 PLATE_T = 4;       // lid_plate thickness
 
 // Optional: driver board on the back of the clamp. Only if the lid is deep
@@ -117,7 +118,7 @@ module clamp() {
 
 STACK = PLATE_T + CLAMP_T + BEZEL_T;
 echo(str("Display stack above lid floor: ", STACK, " mm of ", LID_DEPTH_IN, " mm",
-         STACK > LID_DEPTH_IN - 3 ? "  ** TOO DEEP: lid may not close **" : "  OK"));
+         STACK > LID_DEPTH_IN - LID_RIM_LIP ? "  ** TOO DEEP: lid may not close **" : "  OK"));
 
 if (PART == "bezel") bezel();
 if (PART == "clamp") clamp();

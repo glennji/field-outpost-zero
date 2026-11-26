@@ -183,11 +183,19 @@ renders (`preview/contact_sheet.png`).
 
 ## How it fits together
 
-**Base: a 20 mm grid.** The floor is covered with `base_tile` tiles
-(100 x 100 mm by default) that dovetail together. Each tile has an M3 nut
-captured under every grid hole. The assembled floor sticks down with VHB
-tape, and `wall_jack`s and `wedges` lock it against the case walls, so the
-case keeps its seal. Every bracket has a slotted "grid foot", so it bolts down
+**The case inside (measured).** The lid and base have the same inside shape.
+There's a flat floor of 224 x 192 mm with R6 corners, then a 10 mm tall
+"ramp" (a fillet) up to vertical walls of 242 x 214 mm with R12 corners. These
+numbers are the `CASE_*` constants in `bugout.scad`, and every part that
+depends on the case reads them from there. Anything lower than 10 mm must fit
+the floor outline. Above that, you get the full wall outline.
+
+**Base: a 20 mm grid.** `base_plate` covers the floor: 222 x 190 mm (1 mm
+clearance each side), R5 corners, an 11 x 9 grid with an M3 nut captured under
+every hole. It prints as two dovetailed halves, 101 and 121 mm wide. It sticks
+down with VHB tape. The ramp all round stops it sliding, so the `wall_jack`s and
+`wedges` aren't needed, and the case keeps its seal. (`base_tile` is still
+there for a nut and screw fit test, or for a different case.) Every bracket has a slotted "grid foot", so it bolts down
 anywhere with M3 x 10 screws and slides up to one cell for fine adjustment.
 
 | Part | What it holds |
@@ -195,30 +203,30 @@ anywhere with M3 x 10 screws and slides up to one cell for fine adjustment.
 | `board_tray` | Orange Pi on raised standoffs, vented underneath |
 | `strap_cradle` | Anker pack, open at the port end, with a velcro strap under and over it |
 | `dongle_clip` | RTL-SDR, snap fit plus a cable-tie slot |
-| `faceplate` + `faceplate_post` | Swappable connector panels, N x 20 mm wide and 40 or 60 mm tall |
-| `shims` | 1 to 5 mm spacers, wall wedges, wall jacks with pads |
+| `faceplate` + `faceplate_post` | Swappable connector panels, N x 20 mm wide and 40 mm tall (60 won't fit under the lid) |
+| `shims` | 1 to 5 mm spacers (wall wedges and jacks are spares now that the ramp locates the base plate) |
 
 **Faceplates.** Two posts bolt to the grid and a faceplate screws to their
 faces into captive nuts. Start with blanks, then add cutouts in the
 `CUTOUTS` list as parts arrive. The file lists hole sizes for SMA, BNC,
 USB-C, DC jack, GX12 aviation, toggle switch and 3.5 mm jack.
 
-**Lid** (243 x 215 x 25 mm outside, about 22 mm deep inside). See
+**Lid** (same inside shape as the base, 27 mm deep inside). See
 `preview/lid_assembly.png`.
 
-- `lid_plate` uses the same 20 mm grid, cut to the inside outline of the lid with its rounded corners. It's VHB'd to the inside of the lid and prints as two dovetailed halves, so it fits a 220 mm bed.
-- `lid_display` is the screen module. The bezel (with a debossed FO:Z badge) and clamp sandwich the panel on foam. M3 screws go in from the front into heat-set inserts. The clamp's ears bolt to the lid grid, so the screen comes out in one piece. The stack is 17 mm above the lid floor, which leaves about 5 mm before the rim.
-- The **driver board sits beside the panel** on its own `driver_tray` (`board_tray.scad` with driver sizes), not behind it. Behind the panel the stack would be about 30 mm, which is too deep for the lid. With a 7" panel, the module fills the six grid rows away from the hinge and the driver tray fits in the four rows by the hinge. The short HDMI lead then crosses the hinge to the Pi.
-- `lid_antenna` covers weatherproof SMA bulkheads in the **lid side wall opposite the hinge**. With the lid open that edge points up, so antennas stand vertical, which suits VHF/UHF. The drill template and the inside backer (bonded on) fit the wall above the lid plate. Fit the O-ring outside and keep dust caps on when not in use. RG316 pigtails run to the SDR with a slack loop across the hinge.
+- `lid_plate` is the same plate as the base, 4 mm thick instead of 5 and without grip grooves. It's VHB'd to the lid floor and prints as two dovetailed halves, so it fits a 220 mm bed.
+- `lid_display` is the screen module. The bezel (with a debossed FO:Z badge) and clamp sandwich the panel on foam. M3 screws go in from the front into heat-set inserts. The clamp's ears bolt to the lid grid, so the screen comes out in one piece. The stack is 17 mm above the lid floor, which leaves 10 mm before the rim.
+- The **driver board sits beside the panel** on its own `driver_tray` (`board_tray.scad` with driver sizes), not behind it. Behind the panel the stack would be about 30 mm, which is too deep for the 27 mm lid. With a 7" panel, the module fills the six grid rows away from the hinge. **Open issue:** the measured lid only has 9 rows, which leaves 3 rows (60 mm) by the hinge, and the placeholder driver tray is 80 mm. Revisit once the real driver board is measured (GLE-131). The short HDMI lead then crosses the hinge to the Pi.
+- `lid_antenna` covers weatherproof SMA bulkheads. **Decided: the base** (`WALL_SIDE = "base"`): 38 mm of flat wall above the ramp, short pigtails, nothing crosses the hinge, and the radio works with the lid shut. `WALL_FACE` picks the wall. **Decided: an end wall** (`WALL_FACE = "end"`, template test-fitted: all three holes on flat plastic): folding antennas stand up beside the open lid at any lid angle. The lid stops at about 90° (`LID_OPEN_DEG`). **Back wall, between the hinges** (110 x 35 mm clear): fine with the lid shut, but the open lid swings down behind the back wall and hits antennas folded up there, so fold them flat before opening (see `docs/diagrams/antenna_option_c_back_vs_end.png`). The front is too crowded. Hole centres sit 29 mm above the inside floor, 19 mm below the wall's top edge; the drill template's TOP edge butts against that edge, so no measuring. **Buying jacks:** SMA female bulkhead with O-ring and D-flat, thread at least 12 mm (listed panel thickness 8 mm or more) to clamp the 5 mm wall + 3 mm backer; set `THREAD_L` to check. Fit the O-ring outside and keep dust caps on when not in use.
 
 ## Before printing: measure these
 
 The defaults are placeholders, so set these at the top of each file:
 
-1. **Case interior** floor size and wall draft. Set `NX`/`NY` and `TRIM_X`/`TRIM_Y` in `base_tile.scad` for the edge tiles.
-   **Lid interior**: measure the inside of the lid *at its floor* (the taper makes it smaller there than at the rim), take off 1 mm each side, and set `LID_IN_W` / `LID_IN_D` in `lid_plate.scad`. The current 231 x 203 is an estimate from the outside size.
-   **Corner radius**: print `radius_gauge` (ten tabs, R4 to R30). Push tabs into the inside corner at the floor. The right one sits flat on both walls with no gap at the curve. If it rocks it's too small, and if it gaps at the curve it's too big. No printer handy? Try coins: the coin that touches both walls and the curve at once has a radius equal to the corner's. Or press paper into the corner, crease it, and match the curve against circles of known size. Set `LID_R`.
-2. **Orange Pi 4 Pro mounting holes.** The board is 89 x 56 mm, but the hole spacing isn't published. The file uses the Raspberry Pi pattern (58 x 49) until you measure.
+1. ~~**Case interior** floor, ramp, walls and corner radii~~ Done (2026-11-26). See the `CASE_*` constants in `bugout.scad`.
+   Inside depths are done too: lid 27 mm, base 50 mm with a 2 mm lip (`LID_DEPTH_IN`, `BASE_DEPTH_IN`, `BASE_RIM_LIP`). Everything in the base has to stay under 48 mm above the floor, which is 43 mm above the base plate. `faceplate` and `strap_cradle` echo a check for this, and 60 mm faceplates are too tall. Wall thickness at the rim is 5 mm (`CASE_WALL_T`).
+   (`radius_gauge` is kept for re-checking corners: push tabs into the inside corner. The right one sits flat on both walls with no gap at the curve.)
+2. ~~**Orange Pi 4 Pro mounting holes**~~ Done (2026-11-26). Measured at 58 x 49 mm, the same as the Raspberry Pi pattern, so `board_tray` is ready to print. Only the hole-to-short-edge offset (`HOLE_X0`) is still the Pi value, and it only moves the board within the tray margin.
 3. **LCD panel** outline, thickness, active area, ribbon-cable edge, and the **driver board** size and holes (`lid_display.scad`).
 4. **Anker pack** length x width x thickness (`strap_cradle.scad`).
 5. **RTL-SDR** width and height if it isn't a Blog v4 (`dongle_clip.scad`).
@@ -240,6 +248,10 @@ The defaults are placeholders, so set these at the top of each file:
 ## Regenerating STLs
 
 ```
+openscad -o stl/lid_plate_left.stl   -D HALF=0 parts/lid_plate.scad
+openscad -o stl/lid_plate_right.stl  -D HALF=1 parts/lid_plate.scad
+openscad -o stl/base_plate_left.stl  -D HALF=0 parts/base_plate.scad
+openscad -o stl/base_plate_right.stl -D HALF=1 parts/base_plate.scad
 openscad -o stl/board_tray.stl parts/board_tray.scad
 openscad -o stl/faceplate.stl -D 'PART="plate"' parts/faceplate.scad
 ```

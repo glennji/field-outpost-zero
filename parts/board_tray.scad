@@ -1,9 +1,11 @@
 // board_tray.scad - raised tray for a single board computer or driver board.
 //
 // Defaults are for the Orange Pi 4 Pro (89 x 56 mm). Its mounting-hole
-// spacing is not published, so the hole values below are the Raspberry Pi
-// B-series pattern as a starting point. MEASURE YOUR BOARD and set
-// HOLE_DX / HOLE_DY / HOLE_X0 / HOLE_Y0 before printing.
+// spacing isn't published, but glennji measured it on the real board
+// (2026-11-26): 58 x 49 mm centre to centre, the same as the Raspberry Pi
+// B-series pattern. HOLE_Y0 = 3.5 follows from that ((56 - 49) / 2).
+// HOLE_X0 (hole to the nearest short edge) is still the Pi value; if it is
+// off, the board just overhangs the tray margin slightly at one end.
 //
 // The underside has a grid foot with slots, so the tray bolts to the base
 // tiles and slides up to one grid pitch for cable clearance. Set
@@ -15,10 +17,10 @@ include <bugout.scad>
 
 BOARD_W  = 89;      // board size along X
 BOARD_D  = 56;      // along Y
-HOLE_X0  = 3.5;     // first hole, from board corner
+HOLE_X0  = 3.5;     // first hole, from board corner (Pi value, unchecked)
 HOLE_Y0  = 3.5;
-HOLE_DX  = 58;      // hole spacing along X  (VERIFY)
-HOLE_DY  = 49;      // hole spacing along Y  (VERIFY)
+HOLE_DX  = 58;      // hole spacing along X  (measured)
+HOLE_DY  = 49;      // hole spacing along Y  (measured)
 HOLE_D   = 2.2;     // pilot for M2.5 self-tapping (2.9 for M3)
 STANDOFF_H = 8;     // clearance under the board
 STANDOFF_D = 6.5;

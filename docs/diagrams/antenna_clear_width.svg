@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 640 260">
+<rect width="640" height="260" fill="#fff"/>
+<text x="10" y="14" font-size="9" font-weight="bold" font-family="DejaVu Sans, sans-serif">What "clear width" means: room on the outside of the wall for the jacks</text>
+<polygon points="40.0,130.0 292.0,130.0 292.0,75.0 40.0,75.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polygon points="40.0,75.0 292.0,75.0 292.0,43.0 40.0,43.0" fill="#cfd4da" stroke="#444" stroke-width="0.8"/>
+<polyline points="40.0,75.0 292.0,75.0" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<polygon points="61.0,93.0 89.0,93.0 89.0,63.0 61.0,63.0" fill="#7f8c8d" stroke="#222" stroke-width="0.6"/>
+<text x="75.0" y="57.0" font-size="5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">latch</text>
+<polygon points="243.0,93.0 271.0,93.0 271.0,63.0 243.0,63.0" fill="#7f8c8d" stroke="#222" stroke-width="0.6"/>
+<text x="257.0" y="57.0" font-size="5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">latch</text>
+<polygon points="113.0,89.0 129.0,89.0 129.0,77.0 113.0,77.0" fill="#566573" stroke="#222" stroke-width="0.6"/>
+<polygon points="203.0,89.0 219.0,89.0 219.0,77.0 203.0,77.0" fill="#566573" stroke="#222" stroke-width="0.6"/>
+<polyline points="121.0,89.0 126.0,105.0 206.0,105.0 211.0,89.0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="166.0" y="113.0" font-size="5" fill="#222" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">handle (hangs down)</text>
+<text x="121.0" y="84.0" font-size="4.2" fill="#fff" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">mount</text>
+<text x="211.0" y="84.0" font-size="4.2" fill="#fff" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">mount</text>
+<polyline points="89.0,116.0 113.0,116.0" fill="none" stroke="#1e8449" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="89.0,120.0 89.0,112.0" fill="none" stroke="#1e8449" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="113.0,120.0 113.0,112.0" fill="none" stroke="#1e8449" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="101.0" y="126.0" font-size="5.5" fill="#1e8449" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">this gap? (A)</text>
+<text x="166.0" y="33.0" font-size="6.5" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">FRONT of the closed case (the side opposite the hinges)</text>
+<text x="166.0" y="142.0" font-size="5" fill="#555" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">Hardware positions are a guess at a typical case. Yours will differ: that's what I'm asking.</text>
+<text x="330.0" y="35.0" font-size="6.5" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">What the 3 jacks need on the OUTSIDE of the wall</text>
+<polygon points="330.0,110.0 410.0,110.0 410.0,90.0 330.0,90.0" fill="#d5f5e3" stroke="#1e8449" stroke-width="0.8" stroke-dasharray="3,2"/>
+<circle cx="345.0" cy="100.0" r="3.25" fill="#fff" stroke="#222" stroke-width="0.6"/>
+<circle cx="345.0" cy="100.0" r="6" fill="none" stroke="#1f5fa8" stroke-width="0.5"/>
+<circle cx="370.0" cy="100.0" r="3.25" fill="#fff" stroke="#222" stroke-width="0.6"/>
+<circle cx="370.0" cy="100.0" r="6" fill="none" stroke="#1f5fa8" stroke-width="0.5"/>
+<circle cx="395.0" cy="100.0" r="3.25" fill="#fff" stroke="#222" stroke-width="0.6"/>
+<circle cx="395.0" cy="100.0" r="6" fill="none" stroke="#1f5fa8" stroke-width="0.5"/>
+<polyline points="330.0,82.0 410.0,82.0" fill="none" stroke="#1e8449" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="370.0" y="78.0" font-size="5.5" fill="#1e8449" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">about 80 mm</text>
+<text x="416.0" y="102.0" font-size="5.5" fill="#1e8449" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">~20 mm</text>
+<text x="330.0" y="120.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">A flat patch, no ribs, feet, logos or hardware,</text>
+<text x="330.0" y="127.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">with room to get fingers or a spanner on each nut.</text>
+<text x="330.0" y="140.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">Height on the wall (inside floor = 0):</text>
+<text x="330.0" y="148.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">  base: anywhere 10-48 mm up (holes at 29 mm)</text>
+<text x="330.0" y="156.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">  lid:  10-27 mm up (holes 8.5 mm below the rim)</text>
+<text x="330.0" y="170.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">Questions:</text>
+<text x="330.0" y="178.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">(A) Is there an 80 mm wide flat gap like this between</text>
+<text x="330.0" y="185.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">     the hardware on the front? If so, how wide is it?</text>
+<text x="330.0" y="193.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">(B) If not: are the two END walls clear? Those are</text>
+<text x="330.0" y="200.0" font-size="5.5" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">     often the easiest place for the jacks.</text>
+<text x="330.0" y="210.0" font-size="5.5" fill="#1f5fa8" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">A photo of the front and one end works too.</text>
+</svg>
