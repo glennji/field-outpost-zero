@@ -12,18 +12,23 @@
 // README), not behind it: the lid is only 27 mm deep inside, and the stack
 // with the driver behind the panel would be about 30 mm.
 //
-// Defaults are a typical 7" 1024x600 panel. MEASURE YOUR PANEL.
+// Panel outline is glennji's measured 234 x 143 mm (2026-11-27), which is the
+// standard 10.1" 1024x600 outline (235 x 143, active 222.72 x 125.28 in the
+// datasheets). Thickness and active area are datasheet values until measured.
+// NOTE: 234 mm is wider than the 224 mm lid floor, so the panel only fits
+// above the 10 mm ramp, and FRAME = 10 makes the bezel wider than the walls.
+// The echoes at the bottom flag both. Redesign pending (GLE-131).
 // Print both parts flat, as rendered. The bezel needs no supports.
 
 include <bugout.scad>
 
 PART = "bezel";
 
-PANEL_W = 165;     // panel outline (X)
-PANEL_H = 100;     // panel outline (Y)
-PANEL_T = 5.0;     // panel thickness including backlight
-VIEW_W  = 155;     // active area (X)
-VIEW_H  = 87;      // active area (Y)
+PANEL_W = 234;     // panel outline (X), measured
+PANEL_H = 143;     // panel outline (Y), measured
+PANEL_T = 5.0;     // panel thickness including backlight (datasheets: 2.9-4.9, MEASURE)
+VIEW_W  = 222.72;  // active area (X), datasheet value, MEASURE
+VIEW_H  = 125.28;  // active area (Y), datasheet value, MEASURE
 VIEW_DX = 0;       // active-area offset from panel centre (FPC side is often offset)
 VIEW_DY = 0;
 FPC_W   = 40;      // ribbon cable exit: width ...
@@ -119,6 +124,14 @@ module clamp() {
 STACK = PLATE_T + CLAMP_T + BEZEL_T;
 echo(str("Display stack above lid floor: ", STACK, " mm of ", LID_DEPTH_IN, " mm",
          STACK > LID_DEPTH_IN - LID_RIM_LIP ? "  ** TOO DEEP: lid may not close **" : "  OK"));
+
+// Case fit. Below CASE_RAMP_H only the floor outline is free; above it, the walls.
+echo(str("Panel ", PANEL_W, " mm vs lid floor ", CASE_FLOOR_W, " mm",
+         PANEL_W > CASE_FLOOR_W - 2 * CASE_CLEAR
+             ? str("  ** WIDER THAN THE FLOOR: panel must sit above the ", CASE_RAMP_H, " mm ramp **") : "  OK"));
+echo(str("Bezel ", OW, " x ", OH, " mm vs lid walls ", CASE_WALL_W, " x ", CASE_WALL_D, " mm",
+         OW > CASE_WALL_W - 2 || OH > CASE_WALL_D - 2 ? "  ** TOO BIG FOR THE LID **" : "  OK",
+         ", leaves ", CASE_WALL_D - OH, " mm (Y) for the driver board"));
 
 if (PART == "bezel") bezel();
 if (PART == "clamp") clamp();
