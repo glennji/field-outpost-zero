@@ -181,6 +181,20 @@ renders (`preview/contact_sheet.png`).
 | First layer compensation | 0.5 mm × 45° chamfer on bottom edges | Prevents elephant's foot reducing tolerances |
 | Component entry guides | 1.0 mm chamfers on internal slots | Smooth sliding of PCBs and displays |
 
+## Build diagrams
+
+Two diagrams show the whole build. Dashed boxes are parts that aren't decided yet, labelled with their task.
+
+**System wiring** shows what plugs into what, with the voltage on every link, plus a rough 5 V power budget:
+
+![System wiring](docs/diagrams/build_system.png)
+
+**Layout** is a to-scale top-down view of the base and the opened lid, with each printed part on the 20 mm grid. It's a starting layout: everything bolts down anywhere on the grid.
+
+![Layout](docs/diagrams/build_layout.png)
+
+Both come from `docs/diagrams/build_diagram.py`. Run it after changing part sizes, then make the PNGs with `rsvg-convert -z 1.5 -o build_system.png build_system.svg` (same for `build_layout`).
+
 ## How it fits together
 
 **The case inside (measured).** The lid and base have the same inside shape.
