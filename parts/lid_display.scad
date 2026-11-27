@@ -14,7 +14,8 @@
 //
 // Panel outline is glennji's measured 234 x 143 mm (2026-11-27), which is the
 // standard 10.1" 1024x600 outline (235 x 143, active 222.72 x 125.28 in the
-// datasheets). Thickness and active area are datasheet values until measured.
+// datasheets). Black border measured too: 5 mm left, top and right, 10 mm at
+// the bottom (ribbon) edge. Thickness is still a datasheet guess.
 // NOTE: 234 mm is wider than the 224 mm lid floor, so the panel only fits
 // above the 10 mm ramp, and FRAME = 10 makes the bezel wider than the walls.
 // The echoes at the bottom flag both. Redesign pending (GLE-131).
@@ -27,11 +28,12 @@ PART = "bezel";
 PANEL_W = 234;     // panel outline (X), measured
 PANEL_H = 143;     // panel outline (Y), measured
 PANEL_T = 5.0;     // panel thickness including backlight (datasheets: 2.9-4.9, MEASURE)
-VIEW_W  = 222.72;  // active area (X), datasheet value, MEASURE
-VIEW_H  = 125.28;  // active area (Y), datasheet value, MEASURE
-VIEW_DX = 0;       // active-area offset from panel centre (FPC side is often offset)
-VIEW_DY = 0;
-FPC_W   = 40;      // ribbon cable exit: width ...
+VIEW_W  = PANEL_W - 5 - 5;    // inside the black border: 224 (datasheet active area 222.72)
+VIEW_H  = PANEL_H - 5 - 10;   // 128 (datasheet 125.28)
+VIEW_DX = 0;                  // window offset from panel centre, seen from the front
+VIEW_DY = (10 - 5) / 2;       // +2.5: the window sits away from the wider ribbon border
+FPC_W   = 40;      // ribbon cable exit: width (measured) ...
+FPC_DX  = 95 + 40 / 2 - PANEL_W / 2;  // ... centre offset seen from the front: starts 95 mm from the left, so -2
 FPC_EDGE = "bottom";  // ... and which edge it leaves from: "bottom" "top" "left" "right"
 
 FRAME  = 10;       // frame border beyond the panel
@@ -59,9 +61,11 @@ SCREWS = concat([[FRAME / 2, FRAME / 2], [OW - FRAME / 2, FRAME / 2],
           for (dx = [-1, 1], y = [FRAME / 2, OH - FRAME / 2])
               [OW / 2 + dx * (FPC_W / 2 + 10), y]]);   // clear of the ribbon notch
 
-module fpc_notch(depth) {
-    if (FPC_EDGE == "bottom") translate([OW / 2 - FPC_W / 2, FRAME - 4, 0]) cube([FPC_W, 5, depth]);
-    if (FPC_EDGE == "top")    translate([OW / 2 - FPC_W / 2, OH - FRAME - 1, 0]) cube([FPC_W, 5, depth]);
+// dx: notch offset along X. The bezel is modelled from the back (it prints face
+// down, and lid_assembly flips it), so it passes -FPC_DX; the clamp passes FPC_DX.
+module fpc_notch(depth, dx = 0) {
+    if (FPC_EDGE == "bottom") translate([OW / 2 + dx - FPC_W / 2, FRAME - 4, 0]) cube([FPC_W, 5, depth]);
+    if (FPC_EDGE == "top")    translate([OW / 2 + dx - FPC_W / 2, OH - FRAME - 1, 0]) cube([FPC_W, 5, depth]);
     if (FPC_EDGE == "left")   translate([FRAME - 4, OH / 2 - FPC_W / 2, 0]) cube([5, FPC_W, depth]);
     if (FPC_EDGE == "right")  translate([OW - FRAME - 1, OH / 2 - FPC_W / 2, 0]) cube([5, FPC_W, depth]);
 }
@@ -71,14 +75,14 @@ module bezel() {
     difference() {
         rplate(OW, OH, BEZEL_T, 4);
         // viewing window, chamfered so the lip doesn't shadow the edges
-        translate([OW / 2 + VIEW_DX, OH / 2 + VIEW_DY, -0.01])
+        translate([OW / 2 - VIEW_DX, OH / 2 + VIEW_DY, -0.01])
             hull() {
                 linear_extrude(0.01) square([VIEW_W + 2 * FRONT_T, VIEW_H + 2 * FRONT_T], center = true);
                 translate([0, 0, FRONT_T]) linear_extrude(0.02) square([VIEW_W, VIEW_H], center = true);
             }
         // panel pocket from the back, 0.4 mm clearance
         translate([FRAME - 0.4, FRAME - 0.4, FRONT_T]) cube([PANEL_W + 0.8, PANEL_H + 0.8, BEZEL_T]);
-        translate([0, 0, FRONT_T]) fpc_notch(BEZEL_T);
+        translate([0, 0, FRONT_T]) fpc_notch(BEZEL_T, -FPC_DX);
         // module screws go in from the front (serviceable with the lid open),
         // counterbored, into heat-set inserts in the clamp
         for (s = SCREWS) translate([s[0], s[1], 0]) {
@@ -117,7 +121,7 @@ module clamp() {
             translate([x, FRAME + 8, -0.01])
                 rplate(WIN, OH - 2 * FRAME - 16, CLAMP_T + 0.02, 4);
         // ribbon cable pass-through
-        translate([0, 0, -0.01]) fpc_notch(CLAMP_T + 0.02);
+        translate([0, 0, -0.01]) fpc_notch(CLAMP_T + 0.02, FPC_DX);
     }
 }
 
