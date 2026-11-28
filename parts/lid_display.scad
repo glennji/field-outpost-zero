@@ -15,7 +15,7 @@
 // Panel outline is glennji's measured 234 x 143 mm (2026-11-27), which is the
 // standard 10.1" 1024x600 outline (235 x 143, active 222.72 x 125.28 in the
 // datasheets). Black border measured too: 5 mm left, top and right, 10 mm at
-// the bottom (ribbon) edge. Thickness is still a datasheet guess.
+// the bottom (ribbon) edge. Thickness measured at 3 mm.
 // NOTE: 234 mm is wider than the 224 mm lid floor, so the panel only fits
 // above the 10 mm ramp, and FRAME = 10 makes the bezel wider than the walls.
 // The echoes at the bottom flag both. Redesign pending (GLE-131).
@@ -27,7 +27,7 @@ PART = "bezel";
 
 PANEL_W = 234;     // panel outline (X), measured
 PANEL_H = 143;     // panel outline (Y), measured
-PANEL_T = 5.0;     // panel thickness including backlight (datasheets: 2.9-4.9, MEASURE)
+PANEL_T = 3.0;     // panel thickness including backlight, measured. Label: ZSX101-B50001-H8 V94 XHG230529
 VIEW_W  = PANEL_W - 5 - 5;    // inside the black border: 224 (datasheet active area 222.72)
 VIEW_H  = PANEL_H - 5 - 10;   // 128 (datasheet 125.28)
 VIEW_DX = 0;                  // window offset from panel centre, seen from the front
