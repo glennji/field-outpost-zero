@@ -256,10 +256,11 @@ The defaults are placeholders, so set these at the top of each file:
 - M3 x 10 socket screws and M3 nuts: about 1 per grid hole you use, so a bag of 100 of each.
 - 4 more M3 nuts and 4 M3 x 8 screws for the display bezel (the nuts are captive in the riser).
 - M2 x 4-6 self-tappers for the display driver board (check its hole size).
-- Double-sided foam tape (about 1.5 mm) for the display panel.
+- Double-sided foam tape (about 1.5 mm, matching `FOAM` in `lid_display.scad`) under the display panel and under the bezel's top and bottom lips.
 - 90-degree micro-USB lead, and a flat FFC mini-HDMI to HDMI kit (or a 90-degree mini-HDMI adapter) for the display driver.
 - M2.5 x 6 self-tappers for board standoffs.
 - VHB tape, 20-25 mm velcro strap, 1-2 mm craft foam.
+- **Sticking the plates to the case:** Gorilla Glue didn't hold the lid plate. If the case is polypropylene (most Pelican-style cases are), most glues and standard VHB grip it poorly. Use a VHB tape rated for low-surface-energy plastics (3M's "LSE" acrylic tapes), or prime the case first (3M Primer 94). Clean both faces with isopropyl alcohol, press hard for 30 seconds, and leave it 24 hours before loading it.
 - SMA bulkhead jacks with O-rings and dust caps, RG316 SMA pigtails.
 
 ## Regenerating STLs
@@ -287,7 +288,8 @@ openscad -o stl/faceplate.stl -D 'PART="plate"' parts/faceplate.scad
 - [x] microSD card acquired (32 GB minimum, 64 GB preferred; A2-rated for better random I/O)
 - [x] Image flashed to card
 - [x] First boot and HDMI output confirmed
-- [ ] Display and keyboard/touchpad sourced and fitted
+- [x] Display sourced and fitted on the lid plate (GLE-131); bezel tape and plate VHB on order
+- [ ] Keyboard/touchpad: new case and base shelf (GLE-201)
 - [ ] RTL-SDR dongle acquired and working
 - [ ] Heltec V3 integrated
 - [ ] Case internals designed and printed
