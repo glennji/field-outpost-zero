@@ -3,8 +3,8 @@
 // The panel faces out of the lid, toward you when the lid is open. Three parts:
 //   "riser"       - a 6.5 mm frame that bolts to the lid_plate grid and lifts
 //                   the panel above the 10 mm ramp. The panel is 234 mm wide and
-//                   the lid floor only 224, so it can't sit any lower. Heat-set
-//                   inserts along the hinge edge take the bezel screws.
+//                   the lid floor only 224, so it can't sit any lower. Captive
+//                   M3 nuts, slid into slots in the hinge edge, take the bezel screws.
 //   "bezel"       - front frame, 240 mm wide (1 mm off each side wall). The panel
 //                   drops into a pocket from behind and the lip covers its black
 //                   border. Debossed FO:Z badge on the bottom border (LABEL).
@@ -97,6 +97,7 @@ RISER_Y0 = BZ_Y0 + 1;
 RISER_Y1 = CASE_FLOOR_D - CASE_CLEAR;        // lid_plate's far edge at the bottom ...
 // ... chamfered 45 degrees on the far edge, so the top reaches RISER_Y1 + RISER_T.
 RAIL     = 12;
+NUT_Z    = 2.4;      // nut slot height above the riser's underside; an M3 x 8 passes right through the nut
 // lid_plate grid hole centres in floor coordinates
 function GX(i) = CASE_CLEAR + CP_GX0 + PITCH / 2 + i * PITCH;   // 12, 32, ... 212
 function GY(j) = CASE_CLEAR + CP_GY0 + PITCH / 2 + j * PITCH;   // 16, 36, ... 176
@@ -142,8 +143,16 @@ module riser() {
                 rplate(x[1] - x[0], RISER_Y1 - RISER_Y0 - 17 - 19, RISER_T + 0.02, 4);
         // bolts to the lid_plate, heads flush (M3 x 6 into the plate's nuts)
         for (b = RISER_BOLTS) translate([b[0], b[1], 0]) m3_counterbored(PLATE_T, RISER_T);
-        // heat-set inserts for the bezel screws
-        for (x = SCREW_XS) translate([x, SCREW_Y, PLATE_T + 1]) cylinder(d = M3_INSERT, h = RISER_T);
+        // bezel screws (M3 x 8) into captive nuts. The nuts slide in sideways
+        // from the riser's hinge edge, so they can go in or come out with the
+        // riser still bolted down.
+        for (x = SCREW_XS) translate([x, SCREW_Y, 0]) {
+            translate([0, 0, PLATE_T - 0.01]) cylinder(d = M3_CLEAR, h = RISER_T + 0.02);
+            translate([0, 0, PLATE_T + NUT_Z]) hull() {
+                rotate(30) nut_trap();
+                translate([0, -(SCREW_Y - RISER_Y0) - 1, 0]) rotate(30) nut_trap();
+            }
+        }
     }
 }
 
@@ -165,7 +174,7 @@ module bezel() {
         // ribbon slot under the bottom lip, out to the driver board
         translate([FPC_CX - FPC_W / 2 - 1, BZ_Y0 - 0.01, Z_RISER - 0.01])
             cube([FPC_W + 2, FRAME_BOT + 1, FOAM + PANEL_T + 0.01]);
-        // screws from the front, counterbored, into the riser's inserts
+        // screws from the front, counterbored, into the riser's captive nuts
         for (x = SCREW_XS) translate([x, SCREW_Y, 0]) m3_counterbored(Z_RISER, BEZEL_T);
         if (LABEL != "")
             translate([LABEL_X, SCREW_Y, Z_TOP - 0.6]) linear_extrude(0.61)
