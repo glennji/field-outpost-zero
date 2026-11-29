@@ -8,9 +8,9 @@
 //   "clamp"  - back plate with heat-set inserts. M3 x 12 screws through the
 //              bezel front sandwich the panel on a foam pad. Its slotted ears bolt to the lid_plate grid, so
 //              the screen lifts out as one module with four screws.
-// The HDMI driver board goes BESIDE the panel on its own board_tray (see
-// README), not behind it: the lid is only 27 mm deep inside, and the stack
-// with the driver behind the panel would be about 30 mm.
+// The HDMI driver board was planned BESIDE the panel on its own board_tray
+// because a typical driver behind the panel made a ~30 mm stack. The measured
+// board is only 5 mm tall, so behind the panel is back on the table (GLE-131).
 //
 // Panel outline is glennji's measured 234 x 143 mm (2026-11-27), which is the
 // standard 10.1" 1024x600 outline (235 x 143, active 222.72 x 125.28 in the
@@ -49,9 +49,12 @@ PLATE_T = 4;       // lid_plate thickness
 // Optional: driver board on the back of the clamp. Only if the lid is deep
 // enough (the echo below checks). Off by default. (MEASURE YOURS)
 DRIVER_ON_CLAMP = false;
-DRV_W = 65;
-DRV_H = 55;
-DRV_HOLES = [[3.5, 3.5], [61.5, 3.5], [3.5, 51.5], [61.5, 51.5]];
+// Measured by glennji (2026-11-29): 52 x 45 mm, 5 mm tall at the HDMI
+// socket, holes on a 47 x 42 mm rectangle, ribbon (60 mm) on a long edge, 5 V.
+DRV_W = 52;
+DRV_H = 45;
+DRV_T = 5;
+DRV_HOLES = [for (x = [2.5, 49.5], y = [1.5, 43.5]) [x, y]];
 
 OW = PANEL_W + 2 * FRAME;
 OH = PANEL_H + 2 * FRAME;
