@@ -110,21 +110,18 @@
 <text x="580.4" y="134.5" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">floor 224 x 192, 10 mm ramp</text>
 <text x="580.4" y="147.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">27 mm deep</text>
 <text x="580.4" y="159.5" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">plate 222 x 190, 11 x 9 grid</text>
-<rect x="67.2" y="130.4" width="434.0" height="258.0" rx="4" fill="#e8dff5" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="284.2" y="253.4" font-size="11" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">lid_display</text>
-<text x="284.2" y="269.4" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">7" panel in bezel + clamp, 185 x 120 mm</text>
-<text x="284.2" y="280.6" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">face 17 mm above lid floor</text>
-<text x="497.2" y="383.4" font-size="8" fill="#a04000" text-anchor="end" font-weight="normal" font-style="italic" font-family="DejaVu Sans, sans-serif">panel GLE-131</text>
-<rect x="67.2" y="394.4" width="170.0" height="126.0" rx="4" fill="#e8dff5" stroke="#333" stroke-width="1.4" stroke-dasharray="6 4"/>
-<text x="152.2" y="451.4" font-size="11" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">driver_tray</text>
-<text x="152.2" y="467.4" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">80 mm placeholder</text>
-<text x="233.2" y="515.4" font-size="8" fill="#a04000" text-anchor="end" font-weight="normal" font-style="italic" font-family="DejaVu Sans, sans-serif">GLE-131</text>
-<text x="580.4" y="240.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Open issue: only 3 rows</text>
-<text x="580.4" y="252.5" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">(60 mm) are left by the</text>
-<text x="580.4" y="265.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">hinge, the placeholder</text>
-<text x="580.4" y="277.5" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">driver tray is 80 mm.</text>
-<text x="580.4" y="290.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Re-check when the driver</text>
-<text x="580.4" y="302.5" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">board is measured.</text>
+<rect x="67.2" y="130.4" width="478.0" height="302.0" rx="4" fill="#e8dff5" stroke="#333" stroke-width="1.4"/>
+<text x="306.2" y="275.4" font-size="11" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">lid_display</text>
+<text x="306.2" y="291.4" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">10.1" panel, riser + 240 x 156 bezel</text>
+<text x="306.2" y="302.6" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">face 17 mm above lid floor</text>
+<rect x="243.2" y="438.4" width="126.0" height="82.0" rx="4" fill="#e8dff5" stroke="#333" stroke-width="1.4"/>
+<text x="306.2" y="473.4" font-size="11" fill="#222" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">driver_tray</text>
+<text x="306.2" y="489.4" font-size="9" fill="#333" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">52 x 45 board</text>
+<text x="580.4" y="240.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Driver plugs face the</text>
+<text x="580.4" y="252.5" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">hinge with ~9.5 mm to</text>
+<text x="580.4" y="265.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">the wall: use 90-degree</text>
+<text x="580.4" y="277.5" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">micro-USB and a flat</text>
+<text x="580.4" y="290.0" font-size="10" fill="#a04000" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">FFC mini-HDMI lead.</text>
 <polyline points="30.0,574.8 582.4,574.8" fill="none" stroke="#555" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 5"/>
 <text x="580.4" y="578.8" font-size="11" fill="#555" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">HINGE (back wall)</text>
 <rect x="40.0" y="588.8" width="532.4" height="470.8" rx="26.400000000000002" fill="#dde2e7" stroke="#444" stroke-width="2"/>
@@ -270,11 +267,11 @@
 <polyline points="331.2,670.2 281.2,670.2" fill="none" stroke="#1f5fa8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-1f5fa8)"/>
 <polyline points="104.2,849.2 104.2,799.2" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-c0392b)"/>
 <text x="112.2" y="838.2" font-size="10" fill="#c0392b" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">USB-C 5 V / 3 A</text>
-<polyline points="184.2,629.2 184.2,520.4" fill="none" stroke="#7d3c98" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-7d3c98)"/>
-<text x="192.2" y="578.8" font-size="10" fill="#7d3c98" text-anchor="start" font-weight="bold" stroke="#fbfbf8" stroke-width="3" paint-order="stroke" font-family="DejaVu Sans, sans-serif">HDMI lead over the hinge</text>
+<polyline points="262.2,629.2 262.2,520.4" fill="none" stroke="#7d3c98" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-7d3c98)"/>
+<text x="270.2" y="578.8" font-size="10" fill="#7d3c98" text-anchor="start" font-weight="bold" stroke="#fbfbf8" stroke-width="3" paint-order="stroke" font-family="DejaVu Sans, sans-serif">HDMI lead over the hinge (flat FFC)</text>
 <text x="40.0" y="1081.6" font-size="11" fill="#555" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">FRONT (latches, handle)</text>
 <text x="40.0" y="1111.6" font-size="11" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">Height limits (from bugout.scad):</text>
 <text x="40.0" y="1129.6" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Base: everything stays under 48 mm above the floor = 43 mm above the 5 mm base plate. Faceplates 40 mm max.</text>
-<text x="40.0" y="1142.1" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Lid: display stack 17 mm above the lid floor, 10 mm below the rim. Driver board can't go behind the panel (~30 mm stack).</text>
+<text x="40.0" y="1142.1" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Lid: display stack 17 mm above the lid floor, 10 mm below the rim. Panel rides on a 6.5 mm riser above the ramp.</text>
 <text x="40.0" y="1154.6" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Heat: keep the Anker pack off the board tray vents and leave air over the SoC (cooling choice: GLE-134).</text>
 </svg>

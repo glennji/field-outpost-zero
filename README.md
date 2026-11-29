@@ -68,9 +68,9 @@ ESP32-S3 + LoRa module. Connects either over USB (registers as `/dev/ttyACM0` or
 
 ### Display and input
 
-- LCD display and keyboard/touchpad combo sourced from AliExpress (specific models TBD)
-- Display connects over HDMI 2.0 for simplicity; a bare MIPI DSI ribbon panel would need manual device-tree work on Allwinner under Armbian/Ubuntu
-- **Open question:** exact display and keyboard models, and whether they'll fit the case
+- **Display (decided, GLE-131):** a 10.1" 1024x600 panel, label ZSX101-B50001-H8, 234 x 143 x 3 mm, with a 52 x 45 x 5 mm HDMI driver board (mini HDMI in, micro-USB 5 V power, 60 mm ribbon to the panel). Both from AliExpress; keep them together as a set, because the ribbon pinout is panel-specific.
+- Display connects over HDMI for simplicity; a bare MIPI DSI ribbon panel would need manual device-tree work on Allwinner under Armbian/Ubuntu
+- **Keyboard/touchpad:** still to be chosen; the plan is to stow it in the base on a shelf above the electronics
 
 ### Storage
 
@@ -229,8 +229,8 @@ USB-C, DC jack, GX12 aviation, toggle switch and 3.5 mm jack.
 `preview/lid_assembly.png`.
 
 - `lid_plate` is the same plate as the base, 4 mm thick instead of 5 and without grip grooves. It's VHB'd to the lid floor and prints as two dovetailed halves, so it fits a 220 mm bed.
-- `lid_display` is the screen module. The bezel (with a debossed FO:Z badge) and clamp sandwich the panel on foam. M3 screws go in from the front into heat-set inserts. The clamp's ears bolt to the lid grid, so the screen comes out in one piece. The stack is 17 mm above the lid floor, which leaves 10 mm before the rim.
-- The **driver board sits beside the panel** on its own `driver_tray` (`board_tray.scad` with driver sizes), not behind it. Behind the panel the stack would be about 30 mm, which is too deep for the 27 mm lid. With a 7" panel, the module fills the six grid rows away from the hinge. **Open issue:** the measured lid only has 9 rows, which leaves 3 rows (60 mm) by the hinge, and the placeholder driver tray is 80 mm. Revisit once the real driver board is measured (GLE-131). The short HDMI lead then crosses the hinge to the Pi.
+- `lid_display` is the screen module for the 10.1" panel (GLE-131). The panel is 234 mm wide and the lid floor only 224, so it can't sit on the floor. A 6.5 mm `riser` bolts to the lid grid and lifts the panel's back 0.5 mm above the ramp. The panel sits on double-sided foam tape, and a 240 x 156 mm `bezel` (1 mm off each side wall, FO:Z badge on the bottom border) covers its black border. There's only 3 mm of bezel beside the panel, so the four M3 screws go through the bottom frame into heat-set inserts in the riser, and the top edge is held by the tape. The face is 17 mm above the lid floor, leaving 10 mm to the rim. The bezel is too wide for a 220 mm bed, so it prints in two pieces (158 and 82 mm), each with two screws.
+- The **driver board sits in the strip between the bezel and the hinge** on its `driver_tray` (part of `lid_display.scad`), centred on the panel ribbon, which runs flat through a slot under the bezel's bottom lip. Its mini HDMI and micro-USB face the hinge with only about 9.5 mm to the wall, so use a 90-degree micro-USB lead and a flat FFC ("FPV") mini-HDMI kit or a 90-degree adapter; straight plugs won't fit. The flat HDMI lead then crosses the hinge to the Pi.
 - `lid_antenna` covers weatherproof SMA bulkheads. **Decided: the base** (`WALL_SIDE = "base"`): 38 mm of flat wall above the ramp, short pigtails, nothing crosses the hinge, and the radio works with the lid shut. `WALL_FACE` picks the wall. **Decided: an end wall** (`WALL_FACE = "end"`, template test-fitted: all three holes on flat plastic): folding antennas stand up beside the open lid at any lid angle. The lid stops at about 90° (`LID_OPEN_DEG`). **Back wall, between the hinges** (110 x 35 mm clear): fine with the lid shut, but the open lid swings down behind the back wall and hits antennas folded up there, so fold them flat before opening (see `docs/diagrams/antenna_option_c_back_vs_end.png`). The front is too crowded. Hole centres sit 29 mm above the inside floor, 19 mm below the wall's top edge; the drill template's TOP edge butts against that edge, so no measuring. **Buying jacks:** SMA female bulkhead with O-ring and D-flat, thread at least 12 mm (listed panel thickness 8 mm or more) to clamp the 5 mm wall + 3 mm backer; set `THREAD_L` to check. Fit the O-ring outside and keep dust caps on when not in use.
 
 ## Before printing: measure these
@@ -241,7 +241,7 @@ The defaults are placeholders, so set these at the top of each file:
    Inside depths are done too: lid 27 mm, base 50 mm with a 2 mm lip (`LID_DEPTH_IN`, `BASE_DEPTH_IN`, `BASE_RIM_LIP`). Everything in the base has to stay under 48 mm above the floor, which is 43 mm above the base plate. `faceplate` and `strap_cradle` echo a check for this, and 60 mm faceplates are too tall. Wall thickness at the rim is 5 mm (`CASE_WALL_T`).
    (`radius_gauge` is kept for re-checking corners: push tabs into the inside corner. The right one sits flat on both walls with no gap at the curve.)
 2. ~~**Orange Pi 4 Pro mounting holes**~~ Done (2026-11-26). Measured at 58 x 49 mm, the same as the Raspberry Pi pattern, so `board_tray` is ready to print. Only the hole-to-short-edge offset (`HOLE_X0`) is still the Pi value, and it only moves the board within the tray margin.
-3. **LCD panel** outline, thickness, active area, ribbon-cable edge, and the **driver board** size and holes (`lid_display.scad`).
+3. ~~**LCD panel** and **driver board**~~ Done (2026-11-29, GLE-131). Still worth checking: the driver board's hole size (`DRV_HOLE_D`, set for M2 self-tappers).
 4. **Anker pack** length x width x thickness (`strap_cradle.scad`).
 5. **RTL-SDR** width and height if it isn't a Blog v4 (`dongle_clip.scad`).
 
@@ -254,7 +254,10 @@ The defaults are placeholders, so set these at the top of each file:
 ## Hardware
 
 - M3 x 10 socket screws and M3 nuts: about 1 per grid hole you use, so a bag of 100 of each.
-- M3 heat-set inserts (lid bezel, 8 off).
+- M3 heat-set inserts (4 in the display riser, plus spares).
+- M2 x 4-6 self-tappers for the display driver board (check its hole size).
+- Double-sided foam tape (about 1.5 mm) for the display panel.
+- 90-degree micro-USB lead, and a flat FFC mini-HDMI to HDMI kit (or a 90-degree mini-HDMI adapter) for the display driver.
 - M2.5 x 6 self-tappers for board standoffs.
 - VHB tape, 20-25 mm velcro strap, 1-2 mm craft foam.
 - SMA bulkhead jacks with O-rings and dust caps, RG316 SMA pigtails.
@@ -267,6 +270,10 @@ openscad -o stl/lid_plate_right.stl  -D HALF=1 parts/lid_plate.scad
 openscad -o stl/base_plate_left.stl  -D HALF=0 parts/base_plate.scad
 openscad -o stl/base_plate_right.stl -D HALF=1 parts/base_plate.scad
 openscad -o stl/board_tray.stl parts/board_tray.scad
+openscad -o stl/lid_display_riser.stl       -D 'PART="riser"'       parts/lid_display.scad
+openscad -o stl/lid_display_bezel_left.stl  -D 'PART="bezel_left"'  parts/lid_display.scad
+openscad -o stl/lid_display_bezel_right.stl -D 'PART="bezel_right"' parts/lid_display.scad
+openscad -o stl/driver_tray.stl             -D 'PART="driver_tray"' parts/lid_display.scad
 openscad -o stl/faceplate.stl -D 'PART="plate"' parts/faceplate.scad
 ```
 
@@ -288,7 +295,7 @@ openscad -o stl/faceplate.stl -D 'PART="plate"' parts/faceplate.scad
 
 ## Open questions
 
-- Exact LCD display and keyboard/touchpad models — do they fit the case?
+- Keyboard/touchpad model (display decided: 10.1" panel, GLE-131), and the base shelf to stow it on
 - Battery solution: capacity, chemistry, charging, and how it integrates with the 5 V/3 A requirement
 - Boot device: microSD, eMMC module, or NVMe? (NVMe is fastest but adds cost and heat)
 - Antenna strategy: what to mount, where, and how to route the feed

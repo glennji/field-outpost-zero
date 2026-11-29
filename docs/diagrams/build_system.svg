@@ -92,30 +92,23 @@
 <text x="308.0" y="618.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">faceplate: USB-C charge in</text>
 <polyline points="490.0,615.0 600.0,615.0 600.0,562.0" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-c0392b)"/>
 <text x="545.0" y="608.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">5 V</text>
-<rect x="900.0" y="130.0" width="240.0" height="90.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4"/>
+<rect x="900.0" y="130.0" width="240.0" height="90.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
 <text x="908.0" y="148.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">HDMI driver board</text>
-<text x="908.0" y="164.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">on driver_tray beside panel</text>
-<text x="908.0" y="176.5" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">model + power input unknown</text>
-<text x="1134.0" y="214.0" font-size="9" fill="#a04000" text-anchor="end" font-weight="normal" font-style="italic" font-family="DejaVu Sans, sans-serif">TBD: GLE-131</text>
-<rect x="900.0" y="300.0" width="240.0" height="120.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4"/>
-<text x="908.0" y="318.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">7" LCD panel</text>
-<text x="908.0" y="334.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">in lid_display (bezel + clamp)</text>
-<text x="908.0" y="346.5" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">1024 x 600 placeholder</text>
-<text x="908.0" y="359.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">panel 165 x 100 x 5 mm</text>
-<text x="1134.0" y="414.0" font-size="9" fill="#a04000" text-anchor="end" font-weight="normal" font-style="italic" font-family="DejaVu Sans, sans-serif">TBD: GLE-131</text>
+<text x="908.0" y="164.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">52 x 45 x 5 mm, on driver_tray</text>
+<text x="908.0" y="176.5" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">mini HDMI + micro-USB 5 V</text>
+<rect x="900.0" y="300.0" width="240.0" height="120.0" rx="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="908.0" y="318.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">10.1" LCD panel</text>
+<text x="908.0" y="334.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">in lid_display (riser + bezel)</text>
+<text x="908.0" y="346.5" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">ZSX101-B50001, 1024 x 600</text>
+<text x="908.0" y="359.0" font-size="10" fill="#333" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">panel 234 x 143 x 3 mm</text>
 <polyline points="808.0,244.0 860.0,244.0 860.0,175.0 900.0,175.0" fill="none" stroke="#7d3c98" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-7d3c98)"/>
 <text x="858.0" y="262.0" font-size="10" fill="#7d3c98" text-anchor="end" font-weight="bold" font-family="DejaVu Sans, sans-serif">HDMI</text>
-<text x="820.0" y="136.0" font-size="9" fill="#7d3c98" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">short lead</text>
-<text x="820.0" y="147.2" font-size="9" fill="#7d3c98" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">crosses hinge</text>
+<text x="820.0" y="126.0" font-size="9" fill="#7d3c98" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">mini HDMI, flat FFC</text>
+<text x="820.0" y="137.2" font-size="9" fill="#7d3c98" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">lead crosses hinge</text>
 <polyline points="1020.0,220.0 1020.0,300.0" fill="none" stroke="#7d3c98" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr-7d3c98)"/>
 <text x="1066.0" y="265.0" font-size="10" fill="#7d3c98" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">FPC ribbon</text>
-<polyline points="810.0,520.0 870.0,520.0 870.0,205.0 900.0,205.0" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-c0392b)"/>
-<text x="1040.0" y="470.0" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">Driver power is usually</text>
-<text x="1040.0" y="481.2" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">5 V (USB) or 12 V (DC).</text>
-<text x="1040.0" y="492.5" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">If 12 V: add a boost</text>
-<text x="1040.0" y="503.8" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">converter, or pick a 5 V</text>
-<text x="1040.0" y="515.0" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">board. Check before</text>
-<text x="1040.0" y="526.2" font-size="9" fill="#c0392b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, sans-serif">buying (GLE-131).</text>
+<polyline points="810.0,520.0 870.0,520.0 870.0,205.0 900.0,205.0" fill="none" stroke="#c0392b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-c0392b)"/>
+<text x="900.0" y="540.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, sans-serif">5 V, 90-degree micro-USB</text>
 <text x="20.0" y="650.0" font-size="11" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">Rough power budget at 5 V (estimates, measure with a USB meter):</text>
 <text x="30.0" y="670.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Orange Pi 4 Pro</text>
 <text x="200.0" y="670.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">0.6-1.6 A</text>
@@ -126,9 +119,9 @@
 <text x="30.0" y="702.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">Heltec V3</text>
 <text x="200.0" y="702.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">~0.1-0.15 A</text>
 <text x="300.0" y="702.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">estimate; more during LoRa TX</text>
-<text x="30.0" y="718.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">7" display + driver</text>
-<text x="200.0" y="718.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">0.4-1 A</text>
-<text x="300.0" y="718.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">estimate; depends on backlight</text>
+<text x="30.0" y="718.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">10.1" display + driver</text>
+<text x="200.0" y="718.0" font-size="10" fill="#222" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">0.5-1.2 A</text>
+<text x="300.0" y="718.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">estimate; mostly backlight. Measure it</text>
 <text x="30.0" y="734.0" font-size="10" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">Total</text>
 <text x="200.0" y="734.0" font-size="10" fill="#222" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, sans-serif">~1.5-3 A</text>
 <text x="300.0" y="734.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, sans-serif">a 3 A supply has little headroom: GLE-135 (hub), GLE-141 (soak test)</text>

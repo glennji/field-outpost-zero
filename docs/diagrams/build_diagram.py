@@ -168,20 +168,17 @@ def system():
     label(s, 545, 608, "5 V", POWER)
 
     # Lid: display chain.
-    box(s, 900, 130, 240, 90, "HDMI driver board", "on driver_tray beside panel\nmodel + power input unknown",
-        tbd="GLE-131")
-    box(s, 900, 300, 240, 120, "7\" LCD panel", "in lid_display (bezel + clamp)\n1024 x 600 placeholder\n"
-        "panel 165 x 100 x 5 mm", tbd="GLE-131")
+    box(s, 900, 130, 240, 90, "HDMI driver board", "52 x 45 x 5 mm, on driver_tray\nmini HDMI + micro-USB 5 V")
+    box(s, 900, 300, 240, 120, "10.1\" LCD panel", "in lid_display (riser + bezel)\nZSX101-B50001, 1024 x 600\n"
+        "panel 234 x 143 x 3 mm")
     s.line([(808, 244), (860, 244), (860, 175), (900, 175)], VIDEO, 3, arrow=True)
     label(s, 858, 262, "HDMI", VIDEO, anchor="end")
-    s.text(820, 136, "short lead\ncrosses hinge", size=9, colour=VIDEO)
+    s.text(820, 126, "mini HDMI, flat FFC\nlead crosses hinge", size=9, colour=VIDEO)
     s.line([(1020, 220), (1020, 300)], VIDEO, 3, arrow=True)
     label(s, 1066, 265, "FPC ribbon", VIDEO)
-    # Driver power: unknown.
-    s.line([(810, 520), (870, 520), (870, 205), (900, 205)], POWER, 2, dash="5 4", arrow=True)
-    s.text(1040, 470, "Driver power is usually\n5 V (USB) or 12 V (DC).\nIf 12 V: add a boost\n"
-                      "converter, or pick a 5 V\nboard. Check before\nbuying (GLE-131).", size=9,
-           colour=POWER, anchor="middle")
+    # Driver power: 5 V micro-USB.
+    s.line([(810, 520), (870, 520), (870, 205), (900, 205)], POWER, 2, arrow=True)
+    label(s, 900, 540, "5 V, 90-degree micro-USB", POWER)
 
     # Power budget table.
     tx, ty = 20, 650
@@ -189,7 +186,7 @@ def system():
     rows = [("Orange Pi 4 Pro", "0.6-1.6 A", "README: 3-4 W idle, ~8 W peak"),
             ("RTL-SDR", "~0.3 A", "README"),
             ("Heltec V3", "~0.1-0.15 A", "estimate; more during LoRa TX"),
-            ("7\" display + driver", "0.4-1 A", "estimate; depends on backlight"),
+            ("10.1\" display + driver", "0.5-1.2 A", "estimate; mostly backlight. Measure it"),
             ("Total", "~1.5-3 A", "a 3 A supply has little headroom: GLE-135 (hub), GLE-141 (soak test)")]
     for i, (a, b, c) in enumerate(rows):
         y = ty + 20 + i * 16
@@ -269,13 +266,12 @@ def layout():
     # ---- Lid (top), hinge edge at the bottom.
     lid_y = 90
     lid = case(ox, lid_y, "LID (opened)", 27)
-    # lid_display: 185 x 120 module, ears on a 200 mm span: 10 x 6 cells, the six rows away from the hinge.
-    part(lid(0, 0, 10, 6), "lid_display", "7\" panel in bezel + clamp, 185 x 120 mm\nface 17 mm above lid floor",
-         fill="#e8dff5", tbd="panel GLE-131")
-    part(lid(0, 6, 4, 3), "driver_tray", "80 mm placeholder", fill="#e8dff5", tbd="GLE-131")
-    s.text(ox + WALL_W * k + 8, lid_y + 150, "Open issue: only 3 rows\n(60 mm) are left by the\nhinge, the "
-           "placeholder\ndriver tray is 80 mm.\nRe-check when the driver\nboard is measured.", size=10,
-           colour="#a04000")
+    # lid_display: 240 x 156 bezel on a 200 mm riser, the seven rows away from the hinge, wall to wall.
+    part(lid(0, 0, 11, 7), "lid_display", "10.1\" panel, riser + 240 x 156 bezel\nface 17 mm above lid floor",
+         fill="#e8dff5")
+    part(lid(4, 7, 3, 2), "driver_tray", "52 x 45 board", fill="#e8dff5")
+    s.text(ox + WALL_W * k + 8, lid_y + 150, "Driver plugs face the\nhinge with ~9.5 mm to\nthe wall: use 90-degree\n"
+           "micro-USB and a flat\nFFC mini-HDMI lead.", size=10, colour="#a04000")
 
     # ---- Hinge.
     hinge_y = lid_y + WALL_D * k + 14
@@ -318,9 +314,12 @@ def layout():
     s.line([(cx_ + 40, cy_ + 3), (cx_ + 40, py_ + ph_ - 3)], POWER, 2.5, arrow=True)
     s.text(cx_ + 48, cy_ - 8, "USB-C 5 V / 3 A", size=10, colour=POWER, weight="bold")
     # HDMI across the hinge, from the Pi to the driver.
-    _, ly2, _, lh2 = lid(0, 6, 4, 3)
-    s.line([(px_ + 120, py_ + 3), (px_ + 120, ly2 + lh2 - 3)], VIDEO, 2.5, arrow=True)
-    s.text(px_ + 128, hinge_y + 4, "HDMI lead over the hinge", size=10, colour=VIDEO, weight="bold", halo="#fbfbf8")
+    # Straight up through column 4, which both the Pi tray and the driver tray cover.
+    lx2, ly2, _, lh2 = lid(4, 7, 3, 2)
+    hx2 = lx2 + PITCH * k / 2
+    s.line([(hx2, py_ + 3), (hx2, ly2 + lh2 - 3)], VIDEO, 2.5, arrow=True)
+    s.text(hx2 + 8, hinge_y + 4, "HDMI lead over the hinge (flat FFC)", size=10, colour=VIDEO, weight="bold",
+           halo="#fbfbf8")
 
     s.text(ox, base_y + WALL_D * k + 22, "FRONT (latches, handle)", size=11, colour=GREY, weight="bold")
 
@@ -329,7 +328,7 @@ def layout():
     s.text(ox, ny, "Height limits (from bugout.scad):", size=11, weight="bold")
     s.text(ox, ny + 18, "Base: everything stays under 48 mm above the floor = 43 mm above the 5 mm base plate. "
            "Faceplates 40 mm max.\nLid: display stack 17 mm above the lid floor, 10 mm below the rim. "
-           "Driver board can't go behind the panel (~30 mm stack).\nHeat: keep the Anker pack off the board tray vents and leave air over the SoC "
+           "Panel rides on a 6.5 mm riser above the ramp.\nHeat: keep the Anker pack off the board tray vents and leave air over the SoC "
            "(cooling choice: GLE-134).",
            size=10, colour="#333")
     s.write("build_layout.svg")
